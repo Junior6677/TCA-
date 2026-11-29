@@ -421,17 +421,17 @@ public class TCA {
                         
                     }else{
 
-                        maxTentativas = maxTentativas/3;
+                        maxTentativas = maxNavios/3;
                     }
 
                     
                    totalDePartesNavios = quantidadeDeNavios*TamanhoNavio;
 
-                    inicieTabuleiro(tabuleiro);
+                    iniciealizarTabuleiro(tabuleiro);
                     
-                    while(tentativas <  maximoTentivas || pontos <  totalDePartesNavios ){
+                    while(tentativas <  maxTentivas && pontos <  totalDePartesNavios ){
 
-                        criarAtualizarTabuleiro(tamanhoDosNavios, tabuleiro);
+                        criarAtualizarTabuleiro(tamanhoNavios, tabuleiro);
                         
                         int linha = sc.nextInt();
                         int coluna = sc.nextInt();
@@ -482,7 +482,7 @@ public class TCA {
         }
     }
 
-        static void imprimirTabuleiro(char[][] tabuleiro) {
+        static void criarAtualizarTabuleiro(char[][] tabuleiro) {
         System.out.print("  ");
         for (int c = 0; c < tabuleiro.length; c++) {
             System.out.print(c + " ");
