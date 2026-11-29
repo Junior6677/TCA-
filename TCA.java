@@ -407,7 +407,7 @@ public class TCA {
                     while(TamanhoNavio > tamanhoDoTabuleiro){
 
                         System.out.println("Digete um numero menor ou igual ao tamnho do tabuleiro");
-                        TamanhoNavio = sc.nextInt();
+                        TamanhoNavio = sc.nextInt(tabuleiro, quantidadeDeNavios );
                     }
 
               
@@ -427,11 +427,12 @@ public class TCA {
                     
                    totalDePartesNavios = quantidadeDeNavios*TamanhoNavio;
 
-                    iniciealizarTabuleiro(tabuleiro);
+                    inicializarTabuleiro(tabuleiro);
+                    colocarNavios();
                     
                     while(tentativas <  maxTentivas && pontos <  totalDePartesNavios ){
 
-                        criarAtualizarTabuleiro(tamanhoNavios, tabuleiro);
+                        criarAtualizarTabuleiro( tabuleiro);
                         
                         int linha = sc.nextInt();
                         int coluna = sc.nextInt();
@@ -463,7 +464,7 @@ public class TCA {
                        System.out.println("ÁGUA! Nada por aqui.");
             }
         }
-           criarAtualizarTabuleiro(tamanhoDosNavios, tabuleiro);
+           criarAtualizarTabuleiro( tabuleiro);
    
            if(pontos == totalDePartesNavios ){
 
@@ -477,10 +478,26 @@ public class TCA {
             static void inicializarTabuleiro(char[][] tabuleiro) {
         for (int y = 0; y < tabuleiro.length; y++) {
             for (int z = 0; z < tabuleiro.length; z++) {
-                tab[y][z] = '~';
+                tabuleiro[y][z] = '~';
             }
         }
     }
+        static void colocarNavios(char[][] tabuleeiro, int quantidadeDeNavios){
+
+            int posicionados = 0;
+            int tamanho = tabuleiro.length;
+            while(posicionados < quantidadeDeNavios ){
+
+                int u =  random.nextInt(tamanho);
+                int o =  random.nextInt(tamanho);
+
+                if(tabuleiro[u][o] == '~'){
+                   tabuleiro[u][o] = 'N'
+                   posionados++;
+                    
+                }
+            }
+        }
 
         static void criarAtualizarTabuleiro(char[][] tabuleiro) {
         System.out.print("  ");
@@ -492,7 +509,7 @@ public class TCA {
         for (int i = 0; i < ; i++) {
             System.out.print(i + " ");
             for (int j = 0; j < tabuleiro.length; j++) {
-                char celula = tab[i][j];
+                char celula = tabuleiro[i][j];
                 System.out.print((celula == 'N' ? '~' : celula) + " ");
                 \\ ? verifica
             }
