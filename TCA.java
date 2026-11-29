@@ -378,6 +378,7 @@ public class TCA {
                         }
                         if (!valida) {
                           System.out.println("\nA  palavra digitada é inválida, por favor digite novamente:\n");
+                       
                         }   
                     }
                     //Este while repete até a palavra ser válida, ou seja: quando não há acentos/outros caracteres
@@ -392,8 +393,11 @@ public class TCA {
 
                     System.out.println("BATALHA NAVAL");
 
+                System.out.println("Digite o tananho do batalha naval");
                 int tamanhoDoTabuleiro =   sc.nextInt();
+                System.out.println("digite a quantidade de navios");
                 int quantidadeDeNavios =  sc.nextInt();
+                System.out.println("digite o tamnho dos navios");
                 int TamanhoNavio = sc.nextInt();
                 char[][] tabuleiro = new char[tamanhoDoTabuleiro][tamanhoDoTabuleiro];
                 int totalDePartesNavios = 0;
@@ -493,11 +497,10 @@ public class TCA {
                 \\ ? verifica
             }
             System.out.println();
-        }
-    }
-            
-        }
-                
+           }
+        }    
+     }
+    break;
             }
                     
 
