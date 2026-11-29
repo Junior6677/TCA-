@@ -377,7 +377,7 @@ public class TCA {
                             valida = false;
                         }
                         if (!valida) {
-                            System.out.println("\nA palavra digitada é inválida, por favor digite novamente:\n");
+                          System.out.println("\nA  palavra digitada é inválida, por favor digite novamente:\n");
                         }   
                     }
                     //Este while repete até a palavra ser válida, ou seja: quando não há acentos/outros caracteres
@@ -387,6 +387,120 @@ public class TCA {
 
                 // OPÇÃO 1 (MODO PERSONALIZADO)
                 ///////////////////////////////////////////////////////////////////////////////////////////////
+
+                    case 1:
+
+                    System.out.println("BATALHA NAVAL");
+
+                int tamanhoDoTabuleiro =   sc.nextInt();
+                int quantidadeDeNavios =  sc.nextInt();
+                int TamanhoNavio = sc.nextInt();
+                char[][] tabuleiro = new char[tamanhoDoTabuleiro][tamanhoDoTabuleiro];
+                int totalDePartesNavios = 0;
+                int tentativas = 0;
+                int pontos = 0;
+
+                    while(TamanhoNavio > tamanhoDoTabuleiro){
+
+                        System.out.println("Digete um numero menor ou igual ao tamnho do tabuleiro");
+                        TamanhoNavio = sc.nextInt();
+                    }
+
+              
+                
+                    int maxNavios = tamanhoDoTabuleiro*tamanhoDoTabuleiro;
+                    int maxTentativas = 0;
+
+                    if( maxNavios % 2 == 0){
+              
+                         maxTentativas = maxNavios/2;
+                        
+                    }else{
+
+                        maxTentativas = maxTentativas/3;
+                    }
+
+                    
+                   totalDePartesNavios = quantidadeDeNavios*TamanhoNavio;
+
+                    inicieTabuleiro(tabuleiro);
+                    
+                    while(tentativas <  maximoTentivas || pontos <  totalDePartesNavios ){
+
+                        criarAtualizarTabuleiro(tamanhoDosNavios, tabuleiro);
+                        
+                        int linha = sc.nextInt();
+                        int coluna = sc.nextInt();
+
+                        if(linha < 0 || linha >=  tamanhoDoTabuleiro ){
+
+                        System.out.println("erro, disparo fora de campo");
+                        continue;
+                            
+                        }if(coluna < 0 || coluna >=  tamanhoDoTabuleiro){
+                            
+                         System.out.println("erro, disparo fora de campo");
+                         continue;    
+                        }
+                         if (tabuleiro[linha][coluna] == 'X' || tabuleiro[linha][coluna] == 'O' ) {
+                             
+                         System.out.println("Você já atirou nessa posição! Escolha outra.");
+                         continue;
+                        }
+
+                        tentativas++;
+                        
+                        if (tabuleiro[linha][coluna] == 'N') {
+                        tabuleiro[linha][coluna] = 'X';
+                        pontos++;
+                        System.out.println("FOGO! Você acertou parte de um navio!");
+                       } else {
+                       tabuleiro[linha][coluna] = 'A';
+                       System.out.println("ÁGUA! Nada por aqui.");
+            }
+        }
+           criarAtualizarTabuleiro(tamanhoDosNavios, tabuleiro);
+   
+           if(pontos == totalDePartesNavios ){
+
+           System.out.println("Voce ganhou");
+               
+           }else{
+
+           System.out.println("Voce perdeu");
+               
+           }
+            static void inicializarTabuleiro(char[][] tabuleiro) {
+        for (int y = 0; y < tabuleiro.length; y++) {
+            for (int z = 0; z < tabuleiro.length; z++) {
+                tab[y][z] = '~';
+            }
+        }
+    }
+
+        static void imprimirTabuleiro(char[][] tabuleiro) {
+        System.out.print("  ");
+        for (int c = 0; c < tabuleiro.length; c++) {
+            System.out.print(c + " ");
+        }
+        System.out.println();
+
+        for (int i = 0; i < ; i++) {
+            System.out.print(i + " ");
+            for (int j = 0; j < tabuleiro.length; j++) {
+                char celula = tab[i][j];
+                System.out.print((celula == 'N' ? '~' : celula) + " ");
+                \\ ? verifica
+            }
+            System.out.println();
+        }
+    }
+            
+        }
+                
+            }
+                    
+
 
             }  // SWITCH (opçoes do menu)
 
