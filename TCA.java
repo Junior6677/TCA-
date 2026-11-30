@@ -1,8 +1,9 @@
+
 import java.util.Random;
 import java.util.Scanner;
 
 public class TCA {
-    
+
     static Random sorteio = new Random();
 
     public static Scanner sc = new Scanner(System.in);
@@ -99,7 +100,7 @@ public class TCA {
     }
     // "BONECO[erros]" é o estágio atual, o laço imprime as 6 linhas dele
 
-    public static void jogar(String palavraSecreta) {
+    public static void jogoDaPhorka(String palavraSecreta) {
 
         int erros = 0;
         int maxErros = 8;
@@ -223,289 +224,305 @@ public class TCA {
 
         return palavras;
     }
-    // "split("\n")" transforma em vetor (sugestão de BibliotecaTCA.java, linha 585) 
-    // "null" indica arquivo ausente
+    // "split("\n")" transforma em vetor (sugestão de BibliotecaTCA.java, linha 585). "null" indica arquivo ausente
 
-    public static void main(String[] args) {
-        
-        BibliotecaTCA.esperar(1000);
-        System.out.println("\nJogo feito por:\n\nJunior Felipe L. dos Anjos\nRaphael Victor D. Eleoteri");
-        BibliotecaTCA.esperar(4000);
+    static void inicializarTabuleiro(char[][] tabuleiro) {
 
-        String[] minigames = {"JOGO DA PHORKA", "BATALHA NAVAL"};
-
-        while (true) {
-
-            int escolhaJogos = BibliotecaTCA.escolherNoMenu("ESCOLHA SEU MINIGAME:", minigames);
-            BibliotecaTCA.limparTela();
-
-            if (escolhaJogos == -1) {
-                // ESC foi pressionado: encerra o programa
-                System.out.println("Obrigado por jogar :)\n");
-                break;
-            }
-
-            switch (escolhaJogos) {
-
-                case 0:
-
-                    String[] modosJogoDaPhorka = {"MODO NORMAL", "MODO PERSONALIZADO"};
-                    int escolhaJogoDaPhorka = BibliotecaTCA.escolherNoMenu("ESCOLHA O MODO DE JOGO:", modosJogoDaPhorka);
-
-                    switch(modosJogoDaPhorka){
-
-                        case 0 : 
-
-                        System.out.println("\nModo Escolhido: NORMAL");
-                        BibliotecaTCA.esperar(2000);
-
-                        System.out.println("\nEscolha seu tema: \n0 => tema padrão \n1 => verbos \n2 => nomes \n3 => adjetivos \n4 => estados e capitais\n");
-
-                        int lista = sc.nextInt();
-                        sc.nextLine();
-                        // O "nextLine" acima consome o Enter que ficou no buffer depois do número
-
-                        String[] palavras;
-
-                        switch (lista) {
-
-                            case 0:
-
-                                BibliotecaTCA.limparTela();
-                                System.out.println("\nTEMA ESCOLHIDO: PADRÃO");
-                                BibliotecaTCA.esperar(2000);
-                                System.out.println("\nVamos Lá!! Descubra a palavra secreta");
-                                palavras = lerTema("temaPadrao.txt");
-                                break;
-
-                            case 1:
-
-                                BibliotecaTCA.limparTela();
-                                System.out.println("\nTEMA ESCOLHIDO: VERBOS");
-                                BibliotecaTCA.esperar(2000);
-                                System.out.println("\nVamos Lá!! Descubra a palavra secreta");
-                                palavras = lerTema("temaVerbos.txt");
-                                break;
-
-                            case 2:
-
-                                BibliotecaTCA.limparTela();
-                                System.out.println("\nTEMA ESCOLHIDO: NOMES");
-                                BibliotecaTCA.esperar(2000);
-                                System.out.println("\nVamos Lá!! Descubra a palavra secreta");
-                                palavras = lerTema("temaNomes.txt");
-                                break;
-
-                            case 3:
-
-                                BibliotecaTCA.limparTela();
-                                System.out.println("\nTEMA ESCOLHIDO: ADJETIVOS");
-                                BibliotecaTCA.esperar(2000);
-                                System.out.println("\nVamos Lá!! Descubra a palavra secreta");
-                                palavras = lerTema("temaAdjetivos.txt"); 
-                                break;
-
-                            case 4:
-
-                                BibliotecaTCA.limparTela();
-                                System.out.println("\nTEMA ESCOLHIDO: ESTADOS E CAPITAIS");
-                                BibliotecaTCA.esperar(2000);
-                                System.out.println("\nVamos Lá!! Descubra a palavra secreta");
-                                palavras = lerTema("temaEstadosCapitais.txt");
-                                break;
-
-                            default:
-
-                                BibliotecaTCA.limparTela();
-                                System.out.println("\nNÚMERO ESCOLHIDO NÃO EXISTE, TEMA PADRÃO ESCOLHIDO");
-                                BibliotecaTCA.esperar(2000);
-                                System.out.println("\nVamos Lá!! Descubra a palavra secreta");
-                                palavras = lerTema("temaPadrao.txt");
-                                break;
-
-                        }//SWITCH (TEMAS)
-
-                        if (palavras == null) {
-                            System.out.println("\nNão foi possível carregar o tema.");
-                            BibliotecaTCA.esperar(3000);
-                            break;
-                        }
-
-                        int posicao = sorteio.nextInt(palavras.length);
-                        String palavraSecreta = palavras[posicao];
-                        
-                        jogar(palavraSecreta);
-                        break;
-
-                    // OPÇÃO 0 (MODO NORMAL)
-                    ////////////////////////////////////////////////////////////////////////////////////////////////
-                    
-
-                        default:
-                    }
-                    
-                case 1:
-                    System.out.println("\n\nModo Escolhido: PERSONALIZADO");
-                    BibliotecaTCA.esperar(2000);
-
-                    System.out.println("\nVamos Lá!! Digite sua palavra secreta abaixo:\n(OBS.: Use apenas letras de A a Z, sem espaços, sem acentos/outros caracteres, não deixe em branco)\n");
-                    
-                    // O valor inicial existe só para a variável ser declarada antes do while, e o laço sempre a substitui
-                    String palavraDoUsuario = "";
-                    boolean valida = false;
-
-                    while (!valida) {
-
-                        palavraDoUsuario = sc.nextLine().trim().toUpperCase();
-                        // "toUpperCase" converte uma String digitada para maiúsculo
-                        // "trim" ignora os espaços em branco ao lado da String. Ex.: "a "
-
-                        BibliotecaTCA.limparTela();
-                        valida = true;
-
-                        for (int i = 0; i < palavraDoUsuario.length(); i++) {
-
-                            char c = palavraDoUsuario.charAt(i);
-
-                            if (c < 'A' || c > 'Z') {
-                                valida = false;
-                                break;
-                            }
-                        }
-
-                        if (palavraDoUsuario.isEmpty()) {
-                            valida = false;
-                        }
-                        if (!valida) {
-                          System.out.println("\nA  palavra digitada é inválida, por favor digite novamente:\n");
-                        }   
-                    }
-                    //Este while repete até a palavra ser válida, ou seja: quando não há acentos/outros caracteres
-
-                    jogar(palavraDoUsuario);
-                    break;
-
-                // OPÇÃO 1 (MODO PERSONALIZADO)
-                ///////////////////////////////////////////////////////////////////////////////////////////////
-
-                    case 1:
-
-                    System.out.println("BATALHA NAVAL");
-
-                int tamanhoDoTabuleiro =   sc.nextInt();
-                int quantidadeDeNavios =  sc.nextInt();
-                int TamanhoNavio = sc.nextInt();
-                char[][] tabuleiro = new char[tamanhoDoTabuleiro][tamanhoDoTabuleiro];
-                int totalDePartesNavios = 0;
-                int tentativas = 0;
-                int pontos = 0;
-
-                    while(TamanhoNavio > tamanhoDoTabuleiro){
-
-                        System.out.println("Digete um numero menor ou igual ao tamnho do tabuleiro");
-                        TamanhoNavio = sc.nextInt();
-                    }
-
-              
-                
-                    int maxNavios = tamanhoDoTabuleiro*tamanhoDoTabuleiro;
-                    int maxTentativas = 0;
-
-                    if( maxNavios % 2 == 0){
-              
-                         maxTentativas = maxNavios/2;
-                        
-                    }else{
-
-                        maxTentativas = maxTentativas/3;
-                    }
-
-                    
-                   totalDePartesNavios = quantidadeDeNavios*TamanhoNavio;
-
-                    inicieTabuleiro(tabuleiro);
-                    
-                    while(tentativas <  maximoTentivas || pontos <  totalDePartesNavios ){
-
-                        criarAtualizarTabuleiro(tamanhoDosNavios, tabuleiro);
-                        
-                        int linha = sc.nextInt();
-                        int coluna = sc.nextInt();
-
-                        if(linha < 0 || linha >=  tamanhoDoTabuleiro ){
-
-                        System.out.println("erro, disparo fora de campo");
-                        continue;
-                            
-                        }if(coluna < 0 || coluna >=  tamanhoDoTabuleiro){
-                            
-                         System.out.println("erro, disparo fora de campo");
-                         continue;    
-                        }
-                         if (tabuleiro[linha][coluna] == 'X' || tabuleiro[linha][coluna] == 'O' ) {
-                             
-                         System.out.println("Você já atirou nessa posição! Escolha outra.");
-                         continue;
-                        }
-
-                        tentativas++;
-                        
-                        if (tabuleiro[linha][coluna] == 'N') {
-                        tabuleiro[linha][coluna] = 'X';
-                        pontos++;
-                        System.out.println("FOGO! Você acertou parte de um navio!");
-                       } else {
-                       tabuleiro[linha][coluna] = 'A';
-                       System.out.println("ÁGUA! Nada por aqui.");
-            }
-        }
-           criarAtualizarTabuleiro(tamanhoDosNavios, tabuleiro);
-   
-           if(pontos == totalDePartesNavios ){
-
-           System.out.println("Voce ganhou");
-               
-           }else{
-
-           System.out.println("Voce perdeu");
-               
-           }
-            static void inicializarTabuleiro(char[][] tabuleiro) {
         for (int y = 0; y < tabuleiro.length; y++) {
+
             for (int z = 0; z < tabuleiro.length; z++) {
-                tab[y][z] = '~';
+                tabuleiro[y][z] = '~';
             }
         }
     }
 
-        static void imprimirTabuleiro(char[][] tabuleiro) {
+    static void imprimirTabuleiro(char[][] tabuleiro) {
+
         System.out.print("  ");
+
         for (int c = 0; c < tabuleiro.length; c++) {
             System.out.print(c + " ");
         }
+        
         System.out.println();
 
-        for (int i = 0; i < ; i++) {
+        for (int i = 0; i < tabuleiro.length; i++) {
+
             System.out.print(i + " ");
+
             for (int j = 0; j < tabuleiro.length; j++) {
-                char celula = tab[i][j];
+                char celula = tabuleiro[i][j];
                 System.out.print((celula == 'N' ? '~' : celula) + " ");
-                \\ ? verifica
             }
             System.out.println();
         }
     }
-            
-        }
-                
-            }
+
+    public static void main(String[] args) {
+
+        BibliotecaTCA.esperar(1000);
+        System.out.println("\nJogo feito por:\n\nJunior Felipe L. dos Anjos\nRaphael Victor D. Eleoteri");
+        BibliotecaTCA.esperar(4000);
+        
+        while (true) {
+
+            BibliotecaTCA.limparTela();
+            System.out.println("""
+             _                   ____            
+            | | __ ___   ____ _ | __ )  _____  __
+         _  | |/ _` \\ \\ / / _` ||  _ \\ / _ \\ \\/ /
+        | |_| | (_| |\\ V / (_| || |_) | (_) >  < 
+         \\___/ \\__,_| \\_/ \\__,_||____/ \\___/_/\\_\\
+        """);
+
+        System.out.println("Bem-vindo ao Javabox. Escolha um minigame para jogar:\n");
+        System.out.println("1 => JOGO DA PHORKA\n2 => BATALHA NAVAL\n\n3 => SAIR\n");
+
+        int escolhaJogos = sc.nextInt();
+        BibliotecaTCA.limparTela();
+
+            switch (escolhaJogos) {
+
+                case 1:
+
+                    String[] modosJogoDaPhorka = {"MODO NORMAL", "MODO PERSONALIZADO"};
+                    int escolhaJogoDaPhorka = BibliotecaTCA.escolherNoMenu("ESCOLHA O MODO DE JOGO:", modosJogoDaPhorka);
+
+                    switch (escolhaJogoDaPhorka) {
+
+                        
+                        case 0:
+
+                            BibliotecaTCA.limparTela();
+
+                            System.out.println("\nModo Escolhido: NORMAL");
+                            BibliotecaTCA.esperar(2000);
+
+                            System.out.println("\nEscolha seu tema: \n0 => tema padrão \n1 => verbos \n2 => nomes \n3 => adjetivos \n4 => estados e capitais\n");
+
+                            int lista = sc.nextInt();
+                            sc.nextLine();
+                            // O "nextLine" acima consome o Enter que ficou no buffer depois do número
+
+                            String[] palavras;
+
+                            switch (lista) {
+
+                                case 0:
+
+                                    BibliotecaTCA.limparTela();
+                                    System.out.println("\nTEMA ESCOLHIDO: PADRÃO");
+                                    BibliotecaTCA.esperar(2000);
+                                    System.out.println("\nVamos Lá!! Descubra a palavra secreta");
+                                    palavras = lerTema("temaPadrao.txt");
+                                    break;
+
+                                case 1:
+
+                                    BibliotecaTCA.limparTela();
+                                    System.out.println("\nTEMA ESCOLHIDO: VERBOS");
+                                    BibliotecaTCA.esperar(2000);
+                                    System.out.println("\nVamos Lá!! Descubra a palavra secreta");
+                                    palavras = lerTema("temaVerbos.txt");
+                                    break;
+
+                                case 2:
+
+                                    BibliotecaTCA.limparTela();
+                                    System.out.println("\nTEMA ESCOLHIDO: NOMES");
+                                    BibliotecaTCA.esperar(2000);
+                                    System.out.println("\nVamos Lá!! Descubra a palavra secreta");
+                                    palavras = lerTema("temaNomes.txt");
+                                    break;
+
+                                case 3:
+
+                                    BibliotecaTCA.limparTela();
+                                    System.out.println("\nTEMA ESCOLHIDO: ADJETIVOS");
+                                    BibliotecaTCA.esperar(2000);
+                                    System.out.println("\nVamos Lá!! Descubra a palavra secreta");
+                                    palavras = lerTema("temaAdjetivos.txt");
+                                    break;
+
+                                case 4:
+
+                                    BibliotecaTCA.limparTela();
+                                    System.out.println("\nTEMA ESCOLHIDO: ESTADOS E CAPITAIS");
+                                    BibliotecaTCA.esperar(2000);
+                                    System.out.println("\nVamos Lá!! Descubra a palavra secreta");
+                                    palavras = lerTema("temaEstadosCapitais.txt");
+                                    break;
+
+                                default:
+
+                                    BibliotecaTCA.limparTela();
+                                    System.out.println("\nNÚMERO ESCOLHIDO NÃO EXISTE, TEMA PADRÃO ESCOLHIDO");
+                                    BibliotecaTCA.esperar(2000);
+                                    System.out.println("\nVamos Lá!! Descubra a palavra secreta");
+                                    palavras = lerTema("temaPadrao.txt");
+                                    break;
+
+                            }//SWITCH (TEMAS)
+
+                            if (palavras == null) {
+                                System.out.println("\nNão foi possível carregar o tema.");
+                                BibliotecaTCA.esperar(3000);
+                                break;
+                            }
+
+                            int posicao = sorteio.nextInt(palavras.length);
+                            String palavraSecreta = palavras[posicao];
+
+                            jogoDaPhorka(palavraSecreta);
+                            break;
+
+                        // OPÇÃO 0 (MODO NORMAL)
+                        ////////////////////////////////////////////////////////////////////////////////////////////////
                     
+                        case 1:
 
+                            BibliotecaTCA.limparTela();
 
-            }  // SWITCH (opçoes do menu)
+                            System.out.println("\nModo Escolhido: PERSONALIZADO");
+                            BibliotecaTCA.esperar(2000);
 
-        }  // WHILE
+                            System.out.println("\nVamos Lá!! Digite sua palavra secreta abaixo:\n(OBS.: Use apenas letras de A a Z, sem espaços, sem acentos/outros caracteres, não deixe em branco)\n");
 
-    }  // MAIN
+                            // O valor inicial existe só para a variável ser declarada antes do while, e o laço sempre a substitui
+                            String palavraDoUsuario = "";
+                            boolean valida = false;
 
-}  // CLASS
+                            while (!valida) {
+
+                                palavraDoUsuario = sc.nextLine().trim().toUpperCase();
+                                // "toUpperCase" converte uma String digitada para maiúsculo
+                                // "trim" ignora os espaços em branco ao lado da String. Ex.: "a "
+
+                                BibliotecaTCA.limparTela();
+                                valida = true;
+
+                                for (int i = 0; i < palavraDoUsuario.length(); i++) {
+
+                                    char c = palavraDoUsuario.charAt(i);
+
+                                    if (c < 'A' || c > 'Z') {
+                                        valida = false;
+                                        break;
+                                    }
+                                }
+
+                                if (palavraDoUsuario.isEmpty()) {
+                                    valida = false;
+                                }
+                                if (!valida) {
+                                    System.out.println("\nA palavra digitada é inválida, por favor digite novamente:\n");
+                                }
+                            }
+                            //Este while repete até a palavra ser válida, ou seja: quando não há acentos/outros caracteres
+
+                            jogoDaPhorka(palavraDoUsuario);
+                            break;
+
+                        // OPÇÃO 1 (MODO PERSONALIZADO)    
+                        ///////////////////////////////////////////////////////////////////////////////////////////////
+    
+                    }// SWITCH (escolhaJogoDaPhorka)
+
+                    break;
+                
+                // JOGO DA PHORKA
+                ///////////////////////////////////////////////////////////////////////////////////////////////
+                
+                case 2:
+
+                    System.out.println("BATALHA NAVAL");
+
+                    System.out.println("Insira o tamanho do tabuleiro:");
+                    int tamanhoDoTabuleiro = sc.nextInt();
+                    BibliotecaTCA.limparTela();
+
+                    System.out.println("Insira a quantidade de navios:");
+                    int quantidadeDeNavios = sc.nextInt();
+                    BibliotecaTCA.limparTela();
+
+                    System.out.println("Insira o tamanho dos navios:");
+                    int tamanhoDosNavios = sc.nextInt();
+                    BibliotecaTCA.limparTela();
+
+                    char[][] tabuleiro = new char[tamanhoDoTabuleiro][tamanhoDoTabuleiro];
+                    int totalDePartesNavios = 0;
+                    int tentativas = 0;
+                    int pontos = 0;
+
+                    while (tamanhoDosNavios > tamanhoDoTabuleiro) {
+                        System.out.println("Digite um número menor ou igual ao tamanho do tabuleiro");
+                        tamanhoDosNavios = sc.nextInt();
+                    }
+
+                    int maxNavios = tamanhoDoTabuleiro * tamanhoDoTabuleiro;
+                    int maxTentativas = maxNavios;
+
+                    totalDePartesNavios = quantidadeDeNavios * tamanhoDosNavios;
+
+                    inicializarTabuleiro(tabuleiro);
+
+                    while (tentativas < maxTentativas && pontos < totalDePartesNavios) {
+
+                        imprimirTabuleiro(tabuleiro);
+
+                        int linha = sc.nextInt();
+                        int coluna = sc.nextInt();
+
+                        if (linha < 0 || linha >= tamanhoDoTabuleiro) {
+                            System.out.println("erro, disparo fora de campo");
+                            continue;
+                        }
+
+                        if (coluna < 0 || coluna >= tamanhoDoTabuleiro) {
+                            System.out.println("erro, disparo fora de campo");
+                            continue;
+                        }
+
+                        if (tabuleiro[linha][coluna] == 'X' || tabuleiro[linha][coluna] == 'A') {
+                            System.out.println("Você já atirou nessa posição! Escolha outra");
+                            continue;
+                        }
+
+                        tentativas++;
+
+                        if (tabuleiro[linha][coluna] == 'N') {
+                            tabuleiro[linha][coluna] = 'X';
+                            pontos++;
+                            System.out.println("FOGO! Você acertou parte de um navio!");
+                        } else {
+                            tabuleiro[linha][coluna] = 'A';
+                            System.out.println("ÁGUA! Nada por aqui");
+                        }
+                    }
+
+                    imprimirTabuleiro(tabuleiro);
+
+                    if (pontos == totalDePartesNavios) {
+                        System.out.println("Você ganhou");
+                    } else {
+                        System.out.println("Você perdeu");
+                    }
+
+                    break;
+
+                // BATALHA NAVAL
+                ///////////////////////////////////////////////////////////////////////////////////////////////
+
+                    
+            } // SWITCH (escolhaJogos)
+
+            if (escolhaJogos == 3) {
+                System.out.println("Obrigado por jogar :)");
+                break;
+            } // OPÇÃO SAIR
+
+        } // WHILE (true)
+
+    } // MAIN
+
+} // CLASS
