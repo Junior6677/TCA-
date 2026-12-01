@@ -1,8 +1,7 @@
-
 import java.util.Random;
 import java.util.Scanner;
 
-public class Javabox {
+public class JavaBox {
 
     static Random sorteio = new Random();
 
@@ -195,7 +194,7 @@ public class Javabox {
                 System.out.println("");
                 System.out.println(progresso);
                 System.out.println("\nParabéns, você descobriu a palavra secreta!!");
-                BibliotecaTCA.esperar(5500);
+                BibliotecaTCA.esperar(5000);
                 break;
             }
         }
@@ -204,7 +203,7 @@ public class Javabox {
             mostrarBoneco(erros);
             System.out.println("\nBoa tentativa, não foi dessa vez");
             System.out.println("A palavra secreta era: " + palavraSecreta);
-            BibliotecaTCA.esperar(5500);
+            BibliotecaTCA.esperar(5000);
         }
     }
 
@@ -258,6 +257,52 @@ public class Javabox {
         }
     }
 
+    public static boolean cabeNoTabuleiro(char[][] tabuleiro, int linha, int coluna, int tamanhoDosNavios) {
+
+        if (coluna + tamanhoDosNavios > tabuleiro.length) {
+            return false;
+        }
+
+        for (int i = 0; i < tamanhoDosNavios; i++) {
+            if (tabuleiro[linha][coluna + i] != '~') {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    static void posicionarNavios(char[][] tabuleiro, int quantidadeDeNavios, int tamanhoDosNavios) {
+
+        for (int n = 0; n < quantidadeDeNavios; n++) {
+
+            int linha = sorteio.nextInt(tabuleiro.length);
+            int coluna = sorteio.nextInt(tabuleiro.length);
+
+            while (!cabeNoTabuleiro(tabuleiro, linha, coluna, tamanhoDosNavios)) {
+                linha = sorteio.nextInt(tabuleiro.length);
+                coluna = sorteio.nextInt(tabuleiro.length);
+            }
+
+            for (int i = 0; i < tamanhoDosNavios; i++) {
+                tabuleiro[linha][coluna + i] = 'N';
+            }
+        }
+    }
+
+    static void mostrarNaviosRestantes(char[][] tabuleiro) {
+
+        System.out.println("Navios que restaram:");
+
+        for (int i = 0; i < tabuleiro.length; i++) {
+            for (int j = 0; j < tabuleiro.length; j++) {
+                if (tabuleiro[i][j] == 'N') {
+                    System.out.println("Linha " + i + ", coluna " + j);
+                }
+            }
+        }
+    }
+
     public static void main(String[] args) {
 
         BibliotecaTCA.esperar(1000);
@@ -276,10 +321,11 @@ public class Javabox {
          \\___/ \\__,_| \\_/ \\__,_||____/ \\___/_/\\_\\
         """);
 
-        System.out.println("Olá! Bem-vindo ao Javabox. Escolha um minigame para jogar:    (Insira 3 para sair do jogo)\n");
-        System.out.println("1 => JOGO DA PHORKA\n2 => BATALHA NAVAL\n");
+        System.out.println("Olá! Bem-vindo ao JavaBox. Escolha um minigame para jogar:\n");
+        System.out.println("1 => JOGO DA PHORKA\n2 => BATALHA NAVAL\n\n(Insira 3 para sair do jogo)\n");
 
         int escolhaJogos = sc.nextInt();
+        sc.nextLine();
         BibliotecaTCA.limparTela();
 
             switch (escolhaJogos) {
@@ -437,105 +483,122 @@ public class Javabox {
                 
                 case 2:
 
+                BibliotecaTCA.limparTela();
+                System.out.println("\nJOGO ESCOLHIDO: BATALHA NAVAL\n\n");
+                BibliotecaTCA.esperar(3500);
+
+                BibliotecaTCA.limparTela();
+                System.out.println("Insira o tamanho do tabuleiro:\n");
+                int tamanhoDoTabuleiro = sc.nextInt();
+
+                BibliotecaTCA.limparTela();
+                System.out.println("Insira a quantidade de navios:\n");
+                int quantidadeDeNavios = sc.nextInt();
+
+                BibliotecaTCA.limparTela();
+                System.out.println("Insira o tamanho dos navios:\n");
+                int tamanhoDosNavios = sc.nextInt();
+
+                char[][] tabuleiro = new char[tamanhoDoTabuleiro][tamanhoDoTabuleiro];
+                int totalDePartesNavios = 0;
+                int tentativas = 0;
+                int pontos = 0;
+                String mensagem = "";
+
+                while (tamanhoDosNavios > tamanhoDoTabuleiro) {
+                    System.out.println("Digite um número menor ou igual ao tamanho do tabuleiro");
+                    tamanhoDosNavios = sc.nextInt();
                     BibliotecaTCA.limparTela();
-                    System.out.println("\nJOGO ESCOLHIDO: BATALHA NAVAL\n\n");
-                    BibliotecaTCA.esperar(2000);
+                }
+
+                int maxNavios = tamanhoDoTabuleiro * tamanhoDoTabuleiro;
+                int maxTentativas = maxNavios / 2;
+
+                totalDePartesNavios = quantidadeDeNavios * tamanhoDosNavios;
+
+                BibliotecaTCA.limparTela();
+                inicializarTabuleiro(tabuleiro);
+                posicionarNavios(tabuleiro, quantidadeDeNavios, tamanhoDosNavios);
+
+                while (tentativas < maxTentativas && pontos < totalDePartesNavios) {
 
                     BibliotecaTCA.limparTela();
-                    System.out.println("Insira o tamanho do tabuleiro:\n\n");
-                    int tamanhoDoTabuleiro = sc.nextInt();
-    
-                    BibliotecaTCA.limparTela();
-                    System.out.println("Insira a quantidade de navios:\n\n");
-                    int quantidadeDeNavios = sc.nextInt();
-                    
-                    BibliotecaTCA.limparTela();
-                    System.out.println("Insira o tamanho dos navios:\n\n");
-                    int tamanhoDosNavios = sc.nextInt();
-                    
-                    char[][] tabuleiro = new char[tamanhoDoTabuleiro][tamanhoDoTabuleiro];
-                    int totalDePartesNavios = 0;
-                    int tentativas = 0;
-                    int pontos = 0;
-
-                    while (tamanhoDosNavios > tamanhoDoTabuleiro) {
-                        System.out.println("Digite um número menor ou igual ao tamanho do tabuleiro");
-                        tamanhoDosNavios = sc.nextInt();
-                        BibliotecaTCA.limparTela();
-                    }
-
-                    int maxNavios = tamanhoDoTabuleiro * tamanhoDoTabuleiro;
-                    int maxTentativas = maxNavios;
-
-                    totalDePartesNavios = quantidadeDeNavios * tamanhoDosNavios;
-
-                    BibliotecaTCA.limparTela();
-                    inicializarTabuleiro(tabuleiro);
-
-                    while (tentativas < maxTentativas && pontos < totalDePartesNavios) {
-
-                        BibliotecaTCA.limparTela();
-                        imprimirTabuleiro(tabuleiro);
-                        System.out.println();
-
-                        System.out.println("Insira linha e coluna:\n");
-                        int linha = sc.nextInt();
-                        int coluna = sc.nextInt();
-
-                        if (linha < 0 || linha >= tamanhoDoTabuleiro) {
-                            BibliotecaTCA.limparTela();
-                            System.out.println("erro, disparo fora de campo\n");
-                            continue;
-                        }
-
-                        if (coluna < 0 || coluna >= tamanhoDoTabuleiro) {
-                            BibliotecaTCA.limparTela();
-                            System.out.println("erro, disparo fora de campo\n");
-                            continue;
-                        }
-
-                        if (tabuleiro[linha][coluna] == 'X' || tabuleiro[linha][coluna] == 'A') {
-                            BibliotecaTCA.limparTela();
-                            System.out.println("Você já atirou nessa posição! Escolha outra\n");
-                            continue;
-                        }
-
-                        tentativas++;
-
-                        if (tabuleiro[linha][coluna] == 'N') {
-                            tabuleiro[linha][coluna] = 'X';
-                            pontos++;
-                            BibliotecaTCA.limparTela();
-                            System.out.println("FOGO! Você acertou parte de um navio!\n");
-                        } else {
-                            tabuleiro[linha][coluna] = 'A';
-                            BibliotecaTCA.limparTela();
-                            System.out.println("ÁGUA! Nada por aqui\n");
-                        }
-                    }
-
                     imprimirTabuleiro(tabuleiro);
+                    System.out.println();
 
-                    if (pontos == totalDePartesNavios) {
-                        BibliotecaTCA.limparTela();
-                        System.out.println("\nParabéns!! Você ganhou!!");
-                    } else {
-                        BibliotecaTCA.limparTela();
-                        System.out.println("\nQue pena, não foi dessa vez");
+                    if (!mensagem.isEmpty()) {
+                        System.out.println(mensagem);
+                        System.out.println();
+                        mensagem = "";
                     }
 
-                    break;
+                    System.out.println("Tentativas restantes: " + (maxTentativas - tentativas));
+                    System.out.println("Insira linha e coluna:\n");
+                    int linha = sc.nextInt();
+                    int coluna = sc.nextInt();
+
+                    if (linha < 0 || linha >= tamanhoDoTabuleiro) {
+                        mensagem = "erro, disparo fora de campo";
+                        System.out.println();
+                        continue;
+                    }
+
+                    if (coluna < 0 || coluna >= tamanhoDoTabuleiro) {
+                        mensagem = "erro, disparo fora de campo";
+                        System.out.println();
+                        continue;
+                    }
+
+                    if (tabuleiro[linha][coluna] == 'X' || tabuleiro[linha][coluna] == 'A') {
+                        mensagem = "Você já atirou nessa posição! Escolha outra";
+                        System.out.println();
+                        continue;
+                    }
+
+                    tentativas++;
+
+                    if (tabuleiro[linha][coluna] == 'N') {
+                        tabuleiro[linha][coluna] = 'X';
+                        pontos++;
+                        mensagem = "FOGO! Você acertou parte de um navio!";
+                        System.out.println();
+                    } else {
+                        tabuleiro[linha][coluna] = 'A';
+                        mensagem = "ÁGUA! Nada por aqui";
+                        System.out.println();
+                    }
+                }
+
+                BibliotecaTCA.limparTela();
+                imprimirTabuleiro(tabuleiro);
+
+                if (!mensagem.isEmpty()) {
+                    System.out.println(mensagem);
+                    System.out.println();
+                }
+
+                if (pontos == totalDePartesNavios) {
+                    imprimirTabuleiro(tabuleiro);
+                    System.out.println("\nParabéns!! Você ganhou!!");
+                    BibliotecaTCA.esperar(5000);
+                } else {
+                    System.out.println("Que pena, não foi dessa vez\n");
+                    System.out.println();
+                    mostrarNaviosRestantes(tabuleiro);
+                    BibliotecaTCA.esperar(15000);
+                }
+
+                break;
 
                 // BATALHA NAVAL
                 ///////////////////////////////////////////////////////////////////////////////////////////////
 
-                    
             } // SWITCH (escolhaJogos)
 
             if (escolhaJogos == 3) {
                 System.out.println("\nObrigado por jogar :)");
                 break;
-            } // OPÇÃO SAIR
+            } // OPÇÃO DE SAIR
 
         } // WHILE (true)
 
