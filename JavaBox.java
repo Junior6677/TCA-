@@ -97,7 +97,8 @@ public class JavaBox {
             System.out.println(BONECO[erros][j]);
         }
     }
-    // "BONECO[erros]" é o estágio atual, o laço imprime as 6 linhas dele
+    // "BONECO[erros]" é o estágio atual, o laço imprime as 6 linhas do desenho
+    // Ex.: Se erros = 2, será imprimido o estágio 2 do boneco (perdeu os braços)
 
     public static void jogoDaPhorka(String palavraSecreta) {
 
@@ -107,6 +108,7 @@ public class JavaBox {
         char[] palavra = palavraSecreta.toCharArray();
         // "toCharArray" converte uma String num novo vetor de char
         // O caso acima transforma a variável "palavraSecreta" num vetor de char chamado de "palavra"
+        // Ex.: "java" => palavra = {'j', 'a', 'v', 'a'}
 
         char[] progresso = new char[palavraSecreta.length()];
         // "progresso" será os travessões que o jogador vê na tela
@@ -156,14 +158,14 @@ public class JavaBox {
                 System.out.printf("A letra %c já foi digitada\n", chute);
                 continue;
             }
-            // Usa como referência o 'A' pois é o caractere inicial
+            // Usa como referência o 'A' pois "(chute - 'A')" dá como resultado o índice do vetor das letras chutadas
 
             letrasChutadas[chute - 'A'] = true;
             // marca a letra como já chutada, para bloquear um segundo chute igual
 
+            // 167 - 181: verifica se acertou o chute
             boolean acertou = false;
 
-            // verifica se acertou o chute:
             for (int j = 0; j < palavra.length; j++) {
                 if (chute == palavra[j]) {
                     progresso[j] = palavra[j];
@@ -178,6 +180,7 @@ public class JavaBox {
                 erros++;
             }
 
+            // 183 - 210: verifica a vítoria ou derrota no jogo da phorka
             boolean ganhou = true;
 
             for (int k = 0; k < progresso.length; k++) {
@@ -185,7 +188,7 @@ public class JavaBox {
                     ganhou = false;
                 }
             }
-            // o for acima verifica no progresso (palavra secreta escondida) se há algum travessão
+            // o for acima verifica no progresso se há algum travessão
             // a palavra é descoberta quando não sobra nenhum travessão no progresso
 
             if (ganhou) {
